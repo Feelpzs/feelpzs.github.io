@@ -19,6 +19,7 @@ a { color: inherit; text-decoration: none; }
 .topbar { height: 84px; display: flex; align-items: center; justify-content: space-between; width: min(1120px, calc(100% - 40px)); margin: auto; position: relative; z-index: 20; }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
 .brand-mark { width: 48px; height: 48px; border: 3px solid var(--orange); border-radius: 50%; display: grid; place-items: center; font-family: "Fredoka", sans-serif; color: var(--blue); transform: rotate(-4deg); }
+.brand-logo { object-fit: contain; border: 0; border-radius: 50%; background: #fff; padding: 2px; }
 .brand strong { display: block; font-family: "Fredoka", sans-serif; font-size: 20px; line-height: 1; }
 .brand small { display: block; color: var(--pink); font-size: 8px; letter-spacing: 1.8px; font-weight: 900; margin-top: 5px; }
 .nav { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 800; }
