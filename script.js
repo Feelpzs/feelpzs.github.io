@@ -45,6 +45,30 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+if (!reducedMotion && "IntersectionObserver" in window) {
+  const revealItems = document.querySelectorAll(
+    ".hero-copy, .hero-visual, .section-heading, .audience-card, .pain-photo, .pain-copy, .module-grid article, .bonus-card, .bonus-promo, .about-photo-frame, .about-grid > div:last-child, .offer-card, .faq-layout > div",
+  );
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
+  );
+
+  document.body.classList.add("scroll-reveal-enabled");
+  revealItems.forEach((item, index) => {
+    item.classList.add("scroll-reveal");
+    item.style.setProperty("--reveal-delay", `${(index % 4) * 90}ms`);
+    revealObserver.observe(item);
+  });
+}
+
 if (!reducedMotion) {
   document.querySelector(".promo-cta")?.classList.add("pulse-enabled");
 }
