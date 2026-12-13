@@ -14,12 +14,13 @@ document.querySelectorAll(".nav a").forEach((link) => {
 });
 
 const checkoutButtons = document.querySelectorAll(".checkout-button");
-const checkoutStatus = document.querySelector(".checkout-status");
 
 checkoutButtons.forEach((button) => {
   button.addEventListener("click", (event) => {
     event.preventDefault();
     const checkoutUrl = window.SITE_CONFIG?.hotmartCheckoutUrl?.trim();
+    const checkoutStatus = button.closest(".bonus-promo")?.querySelector(".promo-checkout-status")
+      || document.querySelector(".checkout-status");
 
     if (checkoutUrl) {
       window.open(checkoutUrl, "_blank", "noopener,noreferrer");
@@ -43,6 +44,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (!reducedMotion) {
+  document.querySelector(".promo-cta")?.classList.add("pulse-enabled");
+}
 
 if (finePointer && !reducedMotion) {
   const ring = document.createElement("div");
